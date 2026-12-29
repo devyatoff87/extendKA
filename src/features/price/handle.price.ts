@@ -7,13 +7,24 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
   const clearButton = document.querySelector<HTMLButtonElement>(
     "#clear-price-button",
   );
-
   if (!minPriceInput || !maxPriceInput) return;
 
+  function disableButton() {
+    if (
+      minPriceInput!.value.trim() === "" &&
+      maxPriceInput!.value.trim() === ""
+    ) {
+      clearButton?.setAttribute("disabled", "true");
+    } else {
+      clearButton?.removeAttribute("disabled");
+    }
+  }
+  disableButton();
+
   function applyFilter(): void {
+    disableButton();
     const min = Number(minPriceInput!.value) || 0;
     const max = Number(maxPriceInput!.value) || Infinity;
-
     elements.forEach((elm) => {
       const price = getPrice(elm);
       if (price) {
@@ -27,6 +38,8 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
   function applyClear() {
     minPriceInput!.value = "";
     maxPriceInput!.value = "";
+    disableButton();
+
     elements.forEach((elm) => {
       const li = elm.closest("li");
       if (li) li.style.display = "";

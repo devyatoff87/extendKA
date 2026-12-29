@@ -5,8 +5,6 @@ export function getPrice(component: HTMLElement) {
       const text = el.textContent?.trim() ?? "";
       if (text.includes("€")) {
         return Number(text.replace(/[^\d]/g, ""));
-      } else {
-        return 0;
       }
     }
   } catch (err) {
