@@ -24,17 +24,19 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
     });
   }
 
+  function applyClear() {
+    minPriceInput!.value = "";
+    maxPriceInput!.value = "";
+    elements.forEach((elm) => {
+      const li = elm.closest("li");
+      if (li) li.style.display = "";
+    });
+  }
+
   const debouncedFilter = debouncer(applyFilter, 400);
 
   minPriceInput.addEventListener("input", debouncedFilter);
   maxPriceInput.addEventListener("input", debouncedFilter);
 
-  clearButton?.addEventListener("click", () => {
-    minPriceInput.value = "";
-    maxPriceInput.value = "";
-    elements.forEach((elm) => {
-      const li = elm.closest("li");
-      if (li) li.style.display = "";
-    });
-  });
+  clearButton?.addEventListener("click", applyClear);
 }
