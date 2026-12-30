@@ -1,51 +1,56 @@
 export const css = `
   .price-filter-container {
-    padding: 16px;
-    border: 1px solid;
-    border-top-color: rgb(221, 219, 213);
-    border-right-color: rgb(221, 219, 213);
-    border-bottom-color: rgb(221, 219, 213);
-    border-left-color: rgb(221, 219, 213);
+    --c-border: rgb(221, 219, 213);
+    --c-accent: rgb(181, 233, 65);
+    --c-button: rgb(50, 105, 22);
+    --c-button-hover: rgb(96, 159, 40);
+    --c-input-border: rgb(210, 210, 210);
+    --c-input-focus: rgb(122, 122, 122);
+    --c-button-border: rgb(223, 223, 223);
+    --c-text: rgb(255, 255, 255);
+
     display: flex;
     gap: 8px;
     margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid var(--c-border);
     border-radius: 4px;
-    background: #b5e941;
+    background: var(--c-accent);
   }
 
   .price-filter-input {
     padding: 4px;
-    border: 1px solid rgb(210, 210, 210);
-    outline: none;
+    border: 1px solid var(--c-input-border);
     border-radius: 3px;
+    outline: none;
   }
 
   .price-filter-input:focus-visible {
-    border: 1px solid rgb(122, 122, 122);
+    border-color: var(--c-input-focus);
   }
 
   .clear-price-button {
-    padding: 0 16px;
-    background: #326916;
-    transition: 0.15s;
-    border-radius: 100px;
-    border: 1px solid rgb(223, 223, 223);
-    font-weight: bold;
-    color: white;
     height: 34px;
+    padding: 0 16px;
+    border: 1px solid var(--c-button-border);
+    border-radius: 100px;
+    background: var(--c-button);
+    color: var(--c-text);
+    font-weight: bold;
+    transition: 0.15s;
   }
 
   .clear-price-button:hover {
+    background: var(--c-button-hover);
     cursor: pointer;
-    background: #609f28;
   }
 
   .clear-price-button:disabled {
-    background: #b5e941;
+    background: var(--c-accent);
   }
 
   .clear-price-button:disabled:hover {
-    background: #b5e941;
+    background: var(--c-accent);
     cursor: default;
   }
 `;
