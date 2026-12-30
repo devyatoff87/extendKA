@@ -1,10 +1,16 @@
 export const css = `
   .price-filter-container {
     padding: 16px;
-    border: 1px solid rgb(210, 210, 210);
+    border: 1px solid;
+    border-top-color: rgb(221, 219, 213);
+    border-right-color: rgb(221, 219, 213);
+    border-bottom-color: rgb(221, 219, 213);
+    border-left-color: rgb(221, 219, 213);
     display: flex;
     gap: 8px;
     margin-bottom: 24px;
+    border-radius: 4px;
+    background: #b5e941;
   }
 
   .price-filter-input {
@@ -19,25 +25,27 @@ export const css = `
   }
 
   .clear-price-button {
-    padding: 10px 20px;
-    background: rgb(243, 243, 243);
-    border: none;
+    padding: 0 16px;
+    background: #326916;
     transition: 0.15s;
-    border-radius: 3px;
-    border: 1px solid rgb(210, 210, 210);
+    border-radius: 100px;
+    border: 1px solid rgb(223, 223, 223);
+    font-weight: bold;
+    color: white;
+    height: 34px;
   }
 
   .clear-price-button:hover {
     cursor: pointer;
-    background: rgb(223, 223, 223);
+    background: #609f28;
   }
 
   .clear-price-button:disabled {
-    background: rgb(255, 255, 255);
+    background: #b5e941;
   }
 
   .clear-price-button:disabled:hover {
-    background: rgb(255, 255, 255);
+    background: #b5e941;
     cursor: default;
   }
 `;
