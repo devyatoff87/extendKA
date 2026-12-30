@@ -1,4 +1,5 @@
-import { debouncer } from "../../lib/debouncer";
+import { debouncer } from "@/lib/debouncer";
+import { getLS, setLS } from "@/lib/ls.handler";
 import { getPrice } from "./get.price";
 
 export function handlePrice(elements: NodeListOf<HTMLElement>): void {
@@ -8,6 +9,15 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
     "#clear-price-button",
   );
   if (!minPriceInput || !maxPriceInput) return;
+
+  function initLS() {
+    let min = getLS("min-price");
+    let max = getLS("max-price");
+
+    min && (minPriceInput!.value = min);
+    max && (maxPriceInput!.value = max);
+  }
+  initLS();
 
   function disableButton() {
     if (
@@ -23,8 +33,16 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
 
   function applyFilter(): void {
     disableButton();
-    const min = Number(minPriceInput!.value) || 0;
-    const max = Number(maxPriceInput!.value) || Infinity;
+    const minString = minPriceInput!.value.trim();
+    const maxString = maxPriceInput!.value.trim();
+
+    setLS("min-price", minString.toString());
+    setLS("max-price", maxString.toString());
+    initLS();
+
+    const min = Number(minString);
+    const max = Number(maxString);
+
     elements.forEach((elm) => {
       const price = getPrice(elm);
       if (price) {
