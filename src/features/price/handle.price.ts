@@ -9,7 +9,6 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
     "#clear-price-button",
   );
   if (!minPriceInput || !maxPriceInput) return;
-
   const minEl = minPriceInput;
   const maxEl = maxPriceInput;
 
@@ -31,6 +30,7 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
       clearButton?.removeAttribute("disabled");
     }
   }
+
   disableButton();
 
   function applyFilter(): void {

@@ -7,7 +7,10 @@ style.textContent = css;
 (document.head || document.documentElement).appendChild(style);
 
 function main() {
-  const articles = document.querySelectorAll("article");
+  const articles = document.querySelectorAll<HTMLElement>("article");
+
+  if (articles.length < 1) return;
+
   priceUI();
   handlePrice(articles);
 }
