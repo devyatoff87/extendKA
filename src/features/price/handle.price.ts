@@ -10,14 +10,14 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
   );
   if (!minPriceInput || !maxPriceInput) return;
 
-  function initLS() {
+  function initFunc() {
     let min = getLS("min-price");
     let max = getLS("max-price");
-
     min && (minPriceInput!.value = min);
     max && (maxPriceInput!.value = max);
+    applyFilter();
   }
-  initLS();
+  initFunc();
 
   function disableButton() {
     if (
@@ -38,11 +38,9 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
 
     setLS("min-price", minString.toString());
     setLS("max-price", maxString.toString());
-    initLS();
 
-    const min = Number(minString);
-    const max = Number(maxString);
-
+    const min = Number(minString) || 0;
+    const max = Number(maxString) || Infinity;
     elements.forEach((elm) => {
       const price = getPrice(elm);
       if (price) {
