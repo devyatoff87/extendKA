@@ -1,13 +1,23 @@
-export function getPrice(component: HTMLElement) {
+export function getPrice(component: HTMLElement): number | null {
   try {
     for (const el of component.querySelectorAll("*")) {
-      if (el.children.length > 0) continue;
-      const text = el.textContent?.trim() ?? "";
-      if (text.includes("€")) {
-        return Number(text.replace(/[^\d]/g, ""));
+      let text = "";
+      for (const node of el.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          text += node.textContent ?? "";
+        }
       }
+      text = text.trim();
+
+      if (!text.includes("€")) continue;
+
+      const digits = text.replace(/[^\d]/g, "");
+      if (digits === "") continue;
+
+      return Number(digits);
     }
   } catch (err) {
-    console.log(err);
+    console.error(err);
   }
+  return null;
 }

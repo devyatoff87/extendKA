@@ -13,8 +13,10 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
   function initFunc() {
     let min = getLS("min-price");
     let max = getLS("max-price");
+
     min && (minPriceInput!.value = min);
     max && (maxPriceInput!.value = max);
+
     applyFilter();
   }
   initFunc();
@@ -41,11 +43,15 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
 
     const min = Number(minString) || 0;
     const max = Number(maxString) || Infinity;
+
     elements.forEach((elm) => {
       const price = getPrice(elm);
-      if (price) {
+      if (price === null) {
+        elm.closest("li")!.style.display = "";
+      } else if (price) {
         const visible = price >= min && price <= max;
         const li = elm.closest("li");
+
         if (li) li.style.display = visible ? "" : "none";
       }
     });
@@ -54,10 +60,12 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
   function applyClear() {
     minPriceInput!.value = "";
     maxPriceInput!.value = "";
+
     disableButton();
 
     elements.forEach((elm) => {
       const li = elm.closest("li");
+
       if (li) li.style.display = "";
     });
   }
