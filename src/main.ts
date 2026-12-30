@@ -11,4 +11,9 @@ function main() {
   priceUI();
   handlePrice(articles);
 }
-main();
+
+try {
+  main();
+} catch (error) {
+  console.error(error);
+}

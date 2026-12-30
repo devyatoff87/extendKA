@@ -1,4 +1,4 @@
-import { createComponent } from "../../lib/ui.builder";
+import { createComponent } from "@/lib/ui.builder";
 export function priceUI() {
   createComponent({
     tagName: "div",
