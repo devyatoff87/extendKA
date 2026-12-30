@@ -10,22 +10,22 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
   );
   if (!minPriceInput || !maxPriceInput) return;
 
+  const minEl = minPriceInput;
+  const maxEl = maxPriceInput;
+
   function initFunc() {
     let min = getLS("min-price");
     let max = getLS("max-price");
 
-    min && (minPriceInput!.value = min);
-    max && (maxPriceInput!.value = max);
+    min && (minEl.value = min);
+    max && (maxEl.value = max);
 
     applyFilter();
   }
   initFunc();
 
   function disableButton() {
-    if (
-      minPriceInput!.value.trim() === "" &&
-      maxPriceInput!.value.trim() === ""
-    ) {
+    if (minEl.value.trim() === "" && maxEl.value.trim() === "") {
       clearButton?.setAttribute("disabled", "true");
     } else {
       clearButton?.removeAttribute("disabled");
@@ -35,7 +35,7 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
 
   function applyFilter(): void {
     disableButton();
-    const minString = minPriceInput!.value.trim();
+    const minString = minEl!.value.trim();
     const maxString = maxPriceInput!.value.trim();
 
     setLS("min-price", minString.toString());
