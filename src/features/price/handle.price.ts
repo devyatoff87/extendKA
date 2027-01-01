@@ -1,5 +1,5 @@
 import { debouncer } from "@/lib/debouncer";
-import { getLS, setLS } from "@/lib/ls.handler";
+import { getLS, removeLS, setLS } from "@/lib/ls.handler";
 import { getPrice } from "./get.price";
 
 export function handlePrice(elements: NodeListOf<HTMLElement>): void {
@@ -60,6 +60,8 @@ export function handlePrice(elements: NodeListOf<HTMLElement>): void {
   function applyClear() {
     minPriceInput!.value = "";
     maxPriceInput!.value = "";
+    removeLS("min-price");
+    removeLS("max-price");
 
     disableButton();
 
