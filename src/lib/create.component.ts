@@ -14,12 +14,12 @@ export function createComponent({
   const component = document.createElement(tagName);
   if (content) component.textContent = String(content);
 
-  attributes &&
-    attributes.forEach((attr) => {
-      const key = Object.keys(attr)[0];
-      const value = Object.values(attr)[0];
-      component.setAttribute(key, value);
-    });
+  attributes?.forEach((attr) => {
+    const key = Object.keys(attr)[0];
+    const value = Object.values(attr)[0];
+    component.setAttribute(key, value);
+  });
 
   parentElm.insertAdjacentElement("afterbegin", component);
+  return component;
 }
