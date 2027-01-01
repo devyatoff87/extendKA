@@ -1,8 +1,12 @@
-import { createComponent } from "@/lib/ui.builder";
-export function priceUI() {
-  createComponent({
+import { createComponent } from "@/lib/create.component";
+export function priceFilterUI() {
+  const mainDiv = document.querySelector<HTMLElement>("main div");
+  console.warn("main div has been not found, price filter ui skipped");
+  if (!mainDiv) return null;
+
+  const container = createComponent({
     tagName: "div",
-    parentElm: document.querySelector("main div")!,
+    parentElm: mainDiv,
     attributes: [
       { class: "price-filter-container" },
       { id: "price-filter-container" },
@@ -10,7 +14,7 @@ export function priceUI() {
   });
   createComponent({
     tagName: "input",
-    parentElm: document.querySelector("#price-filter-container")!,
+    parentElm: container,
     attributes: [
       { type: "text" },
       { class: "price-filter-input" },
@@ -20,7 +24,7 @@ export function priceUI() {
   });
   createComponent({
     tagName: "input",
-    parentElm: document.querySelector("#price-filter-container")!,
+    parentElm: container,
     attributes: [
       { type: "text" },
       { class: "price-filter-input" },
@@ -31,27 +35,8 @@ export function priceUI() {
 
   createComponent({
     tagName: "button",
-    parentElm: document.querySelector("#price-filter-container")!,
+    parentElm: container,
     content: "Clear",
-    attributes: [
-      { class: "clear-price-button" },
-      { id: "clear-price-button" },
-      { placeholder: "price-max" },
-    ],
-  });
-  createComponent({
-    tagName: "a",
-    parentElm: document.querySelector("body")!,
-    attributes: [
-      { class: "back-to-top" },
-      { id: "back-to-top" },
-      { href: "#" },
-    ],
-  });
-  createComponent({
-    tagName: "div",
-    content: "to top",
-    parentElm: document.querySelector("#back-to-top")!,
-    attributes: [{ class: "inner" }],
+    attributes: [{ class: "clear-price-button" }, { id: "clear-price-button" }],
   });
 }
