@@ -74,6 +74,7 @@ export const css = `
     right: -224px;
     transition: 1s;
     text-decoration: none;
+    z-index: 99999;
   }
 
   .back-to-top.is-active {
