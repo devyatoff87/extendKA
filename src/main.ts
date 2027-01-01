@@ -1,5 +1,6 @@
 import { handlePrice } from "./features/price/handle.price";
 import { priceUI } from "./features/price/price.ui";
+import { activateAnimations } from "./lib/activate.animations";
 import { css } from "./styles";
 
 const style = document.createElement("style");
@@ -12,6 +13,7 @@ function main() {
   if (articles.length < 1) return;
 
   priceUI();
+  activateAnimations();
   handlePrice(articles);
 }
 

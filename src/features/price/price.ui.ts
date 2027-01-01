@@ -39,4 +39,19 @@ export function priceUI() {
       { placeholder: "price-max" },
     ],
   });
+  createComponent({
+    tagName: "a",
+    parentElm: document.querySelector("body")!,
+    attributes: [
+      { class: "back-to-top" },
+      { id: "back-to-top" },
+      { href: "#" },
+    ],
+  });
+  createComponent({
+    tagName: "div",
+    content: "to top",
+    parentElm: document.querySelector("#back-to-top")!,
+    attributes: [{ class: "inner" }],
+  });
 }
